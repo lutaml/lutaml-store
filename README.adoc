@@ -6,6 +6,11 @@ image:https://img.shields.io/github/license/lutaml/lutaml-store.svg[License]
 image:https://img.shields.io/github/actions/workflow_status/lutaml/lutaml-store/rake.yml?branch=main[Build Status]
 image:https://img.shields.io/gem/v/lutaml-store.svg[RubyGems Version]
 
+NOTE: `Lutaml::Store` is built into the `lutaml` gem since 0.12.23
+(lutaml/lutaml#1728, PR #1737): `require "lutaml/store"` resolves from
+`lutaml`. New projects should depend on `lutaml`; this standalone gem is
+kept for existing consumers.
+
 == Purpose
 
 Lutaml::Store provides a store-centric database-style API for
@@ -88,11 +93,12 @@ offline.read("RFC 7231")     # served from the cache, no network
 
 == Installation
 
-Add this line to your application's Gemfile:
+`Lutaml::Store` ships in the `lutaml` gem (0.12.23+). Add this line
+to your application's Gemfile:
 
 [source,ruby]
 ----
-gem 'lutaml-store'
+gem 'lutaml'
 ----
 
 And then execute:
@@ -100,6 +106,13 @@ And then execute:
 [source,sh]
 ----
 $ bundle install
+----
+
+The standalone `lutaml-store` gem is kept for existing consumers:
+
+[source,ruby]
+----
+gem 'lutaml-store'
 ----
 
 Or install it yourself as:
